@@ -57,6 +57,17 @@ export const equipItem = (state: GameState, id: string): void => {
   state.logs.unshift(`装備変更: ${item.slot} <- ${item.name}`);
 };
 
+
+export const unequipItem = (state: GameState, slot: EquipSlot): void => {
+  const eq = state.equipment[slot];
+  if (!eq) return;
+  state.inventory.unshift(eq);
+  state.equipment[slot] = null;
+  const stats = deriveStats(state.equipment);
+  state.playerHp = Math.min(state.playerHp, stats.hp);
+  state.logs.unshift(`装備解除: ${slot} -> ${eq.name}`);
+};
+
 export const enhanceEquipped = (state: GameState, slot: EquipSlot): void => {
   const eq = state.equipment[slot];
   if (!eq) return;
