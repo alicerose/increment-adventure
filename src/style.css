@@ -1,0 +1,9 @@
+:root { font-family: Inter, system-ui, sans-serif; color: #1a1a1a; background: #f5f7fb; }
+body { margin: 0; }
+main { max-width: 1100px; margin: 0 auto; padding: 12px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.equip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+article, .card, .item, .log, .bar { background: white; border: 1px solid #dbe2ef; border-radius: 8px; padding: 8px; }
+.inventory { max-height: 240px; overflow: auto; display: grid; gap: 6px; }
+.log { max-height: 260px; overflow: auto; }
+button { margin-right: 6px; }
