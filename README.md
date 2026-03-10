@@ -11,6 +11,19 @@ npm run dev
 
 ブラウザで表示された URL (通常 `http://localhost:5173`) を開いてください。
 
+## GitHub Pages デプロイ
+
+このリポジトリには `main` ブランチ push 時に自動デプロイする Workflow を追加済みです。
+
+1. GitHub の対象リポジトリで **Settings > Pages** を開く
+2. **Build and deployment** の Source を **GitHub Actions** にする
+3. `main` に push すると `.github/workflows/deploy-pages.yml` が実行され、公開される
+4. 公開URLは Actions 実行結果の `deploy` ジョブ、または Pages 設定画面で確認できる
+
+補足:
+- Vite の `base` は Workflow 側で `/${リポジトリ名}/` を設定しているため、GitHub Pages 配下でも正しくアセットを解決します。
+- ローカル実行時は `base=/` のままです。
+
 ## テスト
 
 ```bash
